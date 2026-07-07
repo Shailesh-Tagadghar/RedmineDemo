@@ -55,15 +55,23 @@ class DashboardScreen extends StatelessWidget {
 
                       Obx(
                         () => controller.isLoading.value
-                            ? const Column(
+                            ? Column(
                                 children: [
-                                  CircularProgressIndicator(
+                                  const CircularProgressIndicator(
                                     color: Colors.white,
                                   ),
-                                  SizedBox(height: 12),
+                                  const SizedBox(height: 12),
                                   Text(
-                                    "Analyzing Report...",
-                                    style: TextStyle(color: Colors.white),
+                                    // Shows batch progress (e.g. "Analyzing
+                                    // batch 2 of 5...") while Gemini works
+                                    // through the full sheet, instead of a
+                                    // static "Analyzing Report..." label.
+                                    controller.totalBatches.value > 0
+                                        ? "Analyzing batch "
+                                              "${controller.currentBatch.value} "
+                                              "of ${controller.totalBatches.value}..."
+                                        : "Analyzing Report...",
+                                    style: const TextStyle(color: Colors.white),
                                   ),
                                 ],
                               )
@@ -113,6 +121,12 @@ class DashboardScreen extends StatelessWidget {
 
                     KpiCard(
                       title: "Health",
+                      value:
+                          "${controller.healthScore.value.toStringAsFixed(0)}%",
+                    ),
+
+                    KpiCard(
+                      title: "AI Score",
                       value:
                           "${controller.healthScore.value.toStringAsFixed(0)}%",
                     ),
@@ -210,7 +224,11 @@ class DashboardScreen extends StatelessWidget {
                                 Expanded(
                                   flex: 6,
                                   child: LinearProgressIndicator(
-                                    value: e.value / 100,
+                                    // Was `/ 100`, which overflows/asserts
+                                    // once a project logs more than 100
+                                    // hours. Scale relative to the busiest
+                                    // project instead.
+                                    value: e.value / controller.maxProjectHours,
                                   ),
                                 ),
 
@@ -324,6 +342,58 @@ class DashboardScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+
+                const SizedBox(height: 20),
+
+                Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: [
+                      BoxShadow(blurRadius: 10, color: Colors.black12),
+                    ],
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          "AI Recommendations",
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+
+                        const SizedBox(height: 15),
+
+                        if (controller.recommendations.isEmpty)
+                          const Text("No recommendations")
+                        else
+                          ...controller.recommendations.map(
+                            (e) => ListTile(
+                              leading: const Icon(
+                                Icons.lightbulb,
+                                color: Colors.orange,
+                              ),
+                              title: Text(e),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 40),
+
+                Text(
+                  "Powered by Flutter • Gemini 2.5 Flash • GetX",
+                  style: TextStyle(color: Colors.grey),
+                ),
+
+                const SizedBox(height: 20),
               ],
             ),
           );
