@@ -76,9 +76,11 @@ class DashboardScreen extends StatelessWidget {
                                 ],
                               )
                             : ElevatedButton.icon(
-                                onPressed: controller.uploadCSV,
+                                onPressed: controller.uploadReport,
                                 icon: const Icon(Icons.upload_file),
-                                label: const Text("Upload Redmine Report"),
+                                label: const Text(
+                                  "Upload Redmine Report (CSV / Excel)",
+                                ),
                               ),
                       ),
                     ],
@@ -389,7 +391,7 @@ class DashboardScreen extends StatelessWidget {
                 const SizedBox(height: 40),
 
                 Text(
-                  "Powered by Flutter • Gemini 2.5 Flash • GetX",
+                  "Powered by Flutter • Groq (Llama 3.3 70B) • GetX",
                   style: TextStyle(color: Colors.grey),
                 ),
 

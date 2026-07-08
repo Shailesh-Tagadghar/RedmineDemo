@@ -1,4 +1,5 @@
 import 'package:demopresentation/screens/dashboard_screen.dart';
+import 'package:demopresentation/utils/snackbar_helper.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -13,6 +14,10 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
+      // Required for showAppSnackbar() (lib/utils/snackbar_helper.dart) to
+      // find a live ScaffoldMessenger to show snackbars on, since it's
+      // called from the controller/service layer without a BuildContext.
+      scaffoldMessengerKey: scaffoldMessengerKey,
       theme: ThemeData(
         // This is the theme of your application.
         //
@@ -118,6 +123,7 @@ class _MyHomePageState extends State<MyHomePage> {
         tooltip: 'Increment',
         child: const Icon(Icons.add),
       ),
+      
     );
   }
 }

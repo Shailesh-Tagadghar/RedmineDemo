@@ -231,7 +231,13 @@ $workLogs
         data: {
           "model": groqModel,
           "temperature": 0.2,
-          "max_tokens": 2048,
+          // Groq's TPM quota is charged on prompt_tokens + max_tokens
+          // *reserved upfront*, not on what's actually written. This JSON
+          // schema (short summary + a few bullets) never needs anywhere
+          // near 2048 — 800 leaves comfortable headroom while roughly
+          // halving what each call reserves against the 12,000 TPM
+          // free-tier ceiling.
+          "max_tokens": 800,
           "response_format": {"type": "json_object"},
           "messages": [
             {"role": "user", "content": _buildPrompt(workLogs)},
