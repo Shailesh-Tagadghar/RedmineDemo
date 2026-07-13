@@ -15,7 +15,7 @@ class KpiCard extends StatelessWidget {
   Widget build(BuildContext context) {
 
     return Container(
-      margin: const EdgeInsets.all(8),
+      margin: const EdgeInsets.all(4),
 
       decoration: BoxDecoration(
         color: Colors.white,
@@ -34,7 +34,7 @@ class KpiCard extends StatelessWidget {
 
       child: Padding(
         padding:
-            const EdgeInsets.all(18),
+            const EdgeInsets.all(12),
 
         child: Column(
           mainAxisAlignment:

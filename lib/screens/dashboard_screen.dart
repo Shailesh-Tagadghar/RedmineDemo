@@ -92,7 +92,7 @@ class DashboardScreen extends StatelessWidget {
                 GridView.count(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  crossAxisCount: 3,
+                  crossAxisCount: 4,
                   childAspectRatio: 2,
 
                   children: [
@@ -138,6 +138,49 @@ class DashboardScreen extends StatelessWidget {
                 const SizedBox(height: 20),
 
                 SummaryCard(text: controller.aiSummary.value),
+                const SizedBox(height: 20),
+
+                Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: [
+                      BoxShadow(blurRadius: 10, color: Colors.black12),
+                    ],
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          "AI Recommendations",
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+
+                        const SizedBox(height: 15),
+
+                        if (controller.recommendations.isEmpty)
+                          const Text("No recommendations")
+                        else
+                          ...controller.recommendations.map(
+                            (e) => ListTile(
+                              leading: const Icon(
+                                Icons.lightbulb,
+                                color: Colors.orange,
+                              ),
+                              title: Text(e),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+
                 const SizedBox(height: 20),
 
                 Container(
@@ -340,49 +383,6 @@ class DashboardScreen extends StatelessWidget {
                             ),
                           );
                         }),
-                      ],
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 20),
-
-                Container(
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(20),
-                    boxShadow: [
-                      BoxShadow(blurRadius: 10, color: Colors.black12),
-                    ],
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          "AI Recommendations",
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-
-                        const SizedBox(height: 15),
-
-                        if (controller.recommendations.isEmpty)
-                          const Text("No recommendations")
-                        else
-                          ...controller.recommendations.map(
-                            (e) => ListTile(
-                              leading: const Icon(
-                                Icons.lightbulb,
-                                color: Colors.orange,
-                              ),
-                              title: Text(e),
-                            ),
-                          ),
                       ],
                     ),
                   ),
