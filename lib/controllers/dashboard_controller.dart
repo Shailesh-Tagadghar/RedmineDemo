@@ -85,6 +85,28 @@ class DashboardController extends GetxController {
 
   RxString lastUpdated = "--".obs;
 
+  // Clears every piece of displayed state back to its default, so a new
+  // upload starts from a genuinely blank dashboard instead of showing
+  // leftover results from whatever report was analyzed before it.
+  void _resetDashboardState() {
+    totalHours.value = 0.0;
+    totalProjects.value = 0;
+    totalUsers.value = 0;
+    riskCount.value = 0;
+    healthScore.value = 0.0;
+    commentQuality.value = 0.0;
+    aiSummary.value = "";
+    currentBatch.value = 0;
+    totalBatches.value = 0;
+    quotaExhausted.value = false;
+    projectHours.clear();
+    userHours.clear();
+    activityCount.clear();
+    riskComments.clear();
+    recommendations.clear();
+    riskLevel = "Low";
+  }
+
   // Renamed from uploadCSV — it now accepts .csv, .xlsx, and .xls, so the
   // old name was misleading. If dashboard_screen.dart still calls
   // controller.uploadCSV, update that call site to uploadReport.
@@ -115,6 +137,19 @@ class DashboardController extends GetxController {
       }
 
       entries.clear();
+
+      // Was only clearing `entries` here — everything else (risks,
+      // recommendations, hours breakdowns, health score, AI summary) stayed
+      // on screen from the PREVIOUS report for the entire duration of the
+      // new file's processing, since those don't get overwritten until
+      // calculateData() finishes its whole pipeline (including AI batch
+      // analysis, which can take a while). That meant the dashboard showed
+      // a stale mix of old risks/charts next to new totals until the very
+      // end. Resetting everything up front and updating immediately makes
+      // the old report disappear the moment a new upload starts, instead
+      // of lingering until the new one is fully processed.
+      _resetDashboardState();
+      update();
 
       for (int i = 1; i < rows.length; i++) {
         // Pad short rows instead of skipping them outright — Excel in
